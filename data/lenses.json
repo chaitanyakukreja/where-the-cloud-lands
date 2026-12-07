@@ -1,0 +1,51 @@
+{
+  "_about": "Maps every commitment category, public-voice theme and context layer to one of four lenses (Land, Water, Energy, Community), so the map, the conditions and the public comments can be read through the same four questions. This is an interpretation made on 2026-12-06 (decision D-36) and needs Chaitanya's review. Items that fit no lens map to null.",
+  "lenses": {
+    "land": {"label": "Land", "question": "How the site uses and changes the land around it: zoning, size, buffers, design, views."},
+    "water": {"label": "Water", "question": "Streams, rivers and stormwater near the site, and any water-use conditions."},
+    "energy": {"label": "Energy", "question": "Power lines, substations and backup generators serving or near the site."},
+    "community": {"label": "Community", "question": "People living nearby, schools, noise, traffic, and community benefits or contributions."}
+  },
+  "commitment_category": {
+    "noise": "community",
+    "setback_buffer": "land",
+    "screening_landscaping": "land",
+    "building_design": "land",
+    "height": "land",
+    "water_use": "water",
+    "power_infrastructure": "energy",
+    "generators_emissions": "energy",
+    "traffic_roads": "community",
+    "stormwater": "water",
+    "lighting": "community",
+    "monetary_contribution": "community",
+    "community_benefit": "community",
+    "phasing": "land",
+    "other": null
+  },
+  "voice_theme": {
+    "noise": "community",
+    "water": "water",
+    "power_lines": "energy",
+    "energy_supply": "energy",
+    "traffic": "community",
+    "viewshed": "land",
+    "property_values": "community",
+    "tax_revenue": "community",
+    "jobs": "community",
+    "environment": "water",
+    "historic_rural_character": "land",
+    "process_transparency": "community",
+    "other": null
+  },
+  "context_layer": {
+    "zoning": "land",
+    "footprints": "land",
+    "waterways": "water",
+    "water_bodies": "water",
+    "power_lines": "energy",
+    "substations": "energy",
+    "block_groups": "community",
+    "schools": "community"
+  }
+}

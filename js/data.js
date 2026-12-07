@@ -120,4 +120,33 @@
       return db;
     });
   };
+
+  /* Extra files for the Map explorer (docs/10_map_explorer_contract.md): site_profiles.json,
+     lenses.json and context/*.geojson. All optional. They are only requested when meta.json says
+     they exist (a non-empty "context_sources" list, or names in "files"), so a release without them
+     logs no 404s and the map shows "Context data not available yet". Loaded once, then cached. */
+  WCL.CONTEXT_LAYERS = ['county_boundary', 'power_lines', 'substations', 'waterways', 'water_bodies', 'zoning', 'schools', 'block_groups'];
+  WCL.loadMapExtras = function (db) {
+    if (db._extras) return db._extras;
+    var meta = db.meta || {};
+    var files = Array.isArray(meta.files) ? meta.files : [];
+    var ctxOn = Array.isArray(meta.context_sources) && meta.context_sources.length > 0;
+    function want(name) { return ctxOn || files.indexOf(name) >= 0; }
+    var jobs = [
+      want('site_profiles.json') ? getJson('site_profiles.json', true) : null,
+      want('lenses.json') ? getJson('lenses.json', true) : null
+    ].concat(WCL.CONTEXT_LAYERS.map(function (name) {
+      return want('context/' + name + '.geojson') ? getJson('context/' + name + '.geojson', true) : null;
+    }));
+    db._extras = Promise.all(jobs).then(function (res) {
+      var ctx = {};
+      WCL.CONTEXT_LAYERS.forEach(function (name, i) {
+        var fc = res[2 + i];
+        if (fc && Array.isArray(fc.features) && fc.features.length) ctx[name] = fc;
+      });
+      var profiles = res[0] && typeof res[0] === 'object' ? res[0] : null;
+      return { profiles: profiles, lenses: res[1] || null, context: ctx };
+    }, function () { return { profiles: null, lenses: null, context: {} }; });
+    return db._extras;
+  };
 })();

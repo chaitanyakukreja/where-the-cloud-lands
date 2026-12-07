@@ -26,6 +26,10 @@
     if (!known[page]) page = 'notfound';
     setNav({ site: 'map', 'case': 'cases' }[page] || page);
 
+    // Free the map (WebGL) when leaving the Map page; the map page uses the full width.
+    if (page !== 'map' && WCL.mapCleanup) WCL.mapCleanup();
+    main.classList.toggle('page-map', page === 'map');
+
     try {
       if (page === 'overview') WCL.renderOverview(main, db);
       else if (page === 'cases') WCL.renderCases(main, db);

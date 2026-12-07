@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T03:01:16Z",
+ "generated_at": "2026-12-07T03:38:19Z",
  "counts": {
   "sites": 229,
   "decisions": 20,
@@ -13,6 +13,10 @@
   "unverified": 88
  },
  "sources": [
+  {
+   "source_id": "census_2020",
+   "n_files": 2
+  },
   {
    "source_id": "epa_echo",
    "n_files": 1
@@ -34,8 +38,16 @@
    "n_files": 13
   },
   {
+   "source_id": "loudoun_zoning",
+   "n_files": 5
+  },
+  {
    "source_id": "osm",
    "n_files": 8
+  },
+  {
+   "source_id": "osm_context",
+   "n_files": 3
   },
   {
    "source_id": "overture_buildings",
@@ -45,5 +57,135 @@
    "source_id": "overture_places",
    "n_files": 1
   }
+ ],
+ "context_sources": [
+  {
+   "layer": "county_boundary",
+   "source": "Loudoun County GIS, CountyBoundary layer",
+   "url": "https://logis.loudoun.gov/gis/rest/services/COL/pol_connect/MapServer/0/query?where=1%3D1&outSR=4326&f=geojson&outFields=%2A",
+   "retrieved_at": "2026-12-07T03:22:08Z",
+   "license": "Loudoun County GIS public map service; the layer metadata has no licence or copyright text and no terms page was opened (to verify by hand); credit Loudoun County",
+   "note": "line closed into a polygon",
+   "n_features": 1,
+   "size_bytes": 16192,
+   "simplify_tolerance_m": 10
+  },
+  {
+   "layer": "power_lines",
+   "source": "OpenStreetMap power=line via overpass.maprva.org",
+   "url": "https://overpass.maprva.org/api/interpreter",
+   "retrieved_at": "2026-12-07T03:20:28Z",
+   "license": "ODbL 1.0, (c) OpenStreetMap contributors",
+   "note": "features within 2 km of the county outline; power=minor_line downloaded but not shown or measured",
+   "n_features": 399,
+   "size_bytes": 92673,
+   "simplify_tolerance_m": 5
+  },
+  {
+   "layer": "substations",
+   "source": "OpenStreetMap power=substation via overpass.maprva.org",
+   "url": "https://overpass.maprva.org/api/interpreter",
+   "retrieved_at": "2026-12-07T03:20:28Z",
+   "license": "ODbL 1.0, (c) OpenStreetMap contributors",
+   "note": "features within 2 km of the county outline; point = representative point of the substation polygon; distances measured to the polygon",
+   "n_features": 100,
+   "size_bytes": 19947,
+   "simplify_tolerance_m": 0
+  },
+  {
+   "layer": "waterways",
+   "source": "OpenStreetMap waterway=river|stream|canal via overpass.maprva.org",
+   "url": "https://overpass.maprva.org/api/interpreter",
+   "retrieved_at": "2026-12-07T03:20:35Z",
+   "license": "ODbL 1.0, (c) OpenStreetMap contributors",
+   "note": "features within 2 km of the county outline",
+   "n_features": 2573,
+   "size_bytes": 922618,
+   "simplify_tolerance_m": 5
+  },
+  {
+   "layer": "water_bodies",
+   "source": "OpenStreetMap natural=water via overpass.maprva.org",
+   "url": "https://overpass.maprva.org/api/interpreter",
+   "retrieved_at": "2026-12-07T03:20:35Z",
+   "license": "ODbL 1.0, (c) OpenStreetMap contributors",
+   "note": "features within 2 km of the county outline; shapes cut by the download box and not closable are used for distances only",
+   "n_features": 1757,
+   "size_bytes": 661870,
+   "simplify_tolerance_m": 5
+  },
+  {
+   "layer": "zoning",
+   "source": "Loudoun County GIS, ZoningOrdinance layer (unincorporated county; towns shown as TOWN)",
+   "url": "https://logis.loudoun.gov/gis/rest/services/ZoningOrd/ZoningOrdinance/MapServer/0/query?where=1%3D1&outSR=4326&f=geojson&outFields=OBJECTID%2CZO_ZONE%2CZO_ENC_ZONE%2CZO_ORDINANCE%2CZD_ZONE_NAME%2CZD_ZONE_DESC&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=3000",
+   "retrieved_at": "2026-12-07T03:21:49Z",
+   "license": "Loudoun County GIS public map service; the layer metadata has no licence or copyright text and no terms page was opened (to verify by hand); credit Loudoun County",
+   "note": "group = config/zoning_groups.csv (interpretation, needs review)",
+   "n_features": 1271,
+   "size_bytes": 672403,
+   "simplify_tolerance_m": 10
+  },
+  {
+   "layer": "schools",
+   "source": "OpenStreetMap amenity=school via overpass.maprva.org",
+   "url": "https://overpass.maprva.org/api/interpreter",
+   "retrieved_at": "2026-12-07T03:20:37Z",
+   "license": "ODbL 1.0, (c) OpenStreetMap contributors",
+   "note": "features within 2 km of the county outline; point = representative point of the school grounds; distances measured to the grounds",
+   "n_features": 138,
+   "size_bytes": 24281,
+   "simplify_tolerance_m": 0
+  },
+  {
+   "layer": "block_groups",
+   "source": "U.S. Census Bureau TIGER/Line 2020 block groups + 2020 P.L. 94-171 (P1_001N)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2020/BG/tl_2020_51_bg.zip",
+   "retrieved_at": "2026-12-07T03:21:28Z",
+   "license": "Public domain (U.S. Census Bureau)",
+   "note": "Loudoun block groups only; population from https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Virginia/va2020.pl.zip",
+   "n_features": 202,
+   "size_bytes": 194848,
+   "simplify_tolerance_m": 20
+  },
+  {
+   "layer": "measurement",
+   "source": "src/build/site_context.py",
+   "url": null,
+   "retrieved_at": null,
+   "license": null,
+   "note": "distances/areas in EPSG:32618; footprint area check {'n_features': 509, 'max_feature_diff_m2': 0.05, 'max_site_union_diff_m2': 0.05}"
+  }
+ ],
+ "references": [
+  "Bridges, L., Gould, G., Coelho Herrera, C., Scoresone, I., & Hauger, J. (2026). *The Data Center Policy Database* [Data set]. University of Virginia. https://doi.org/10.17613/PVSTG-4A775",
+  "Data Center Watch. (n.d.-a). *$64 billion of data center projects have been blocked or delayed amid local opposition*. 10a Labs. Retrieved December 6, 2026, from https://www.datacenterwatch.org/report",
+  "Data Center Watch. (n.d.-b). *Data Center Watch*. 10a Labs. Retrieved December 6, 2026, from https://www.datacenterwatch.org/",
+  "Energy Policy and Innovation Center. (2026). *Georgia data center ordinance hub*. Georgia Institute of Technology. Retrieved December 6, 2026, from https://epicenter.energy.gatech.edu/data-center/",
+  "Federation of American Scientists. (2026). *Before breaking ground: A local government guide to better data center policy and community benefits*. https://fas.org/publication/before-breaking-ground/",
+  "GDELT Project. (n.d.-a). *About*. Retrieved December 6, 2026, from https://www.gdeltproject.org/about.html",
+  "GDELT Project. (n.d.-b). *Data: Querying, analyzing and downloading* [Data set]. Retrieved December 6, 2026, from https://www.gdeltproject.org/data.html",
+  "Georgia Institute of Technology. (2026, March 30). *EPIcenter launches Georgia Data Center Ordinance Hub*. https://news.research.gatech.edu/2026/03/30/epicenter-launches-georgia-data-center-ordinance-hub",
+  "Government Technology. (2026, August 19). *NLC tracker follows local data center policies, projects*. https://www.govtech.com/artificial-intelligence/nlc-tracker-follows-local-data-center-policies-projects",
+  "Loudoun County, Virginia. (2026a). *Zoning ordinance districts* [Data set]. Loudoun County GIS. Retrieved December 7, 2026, from https://logis.loudoun.gov/gis/rest/services/ZoningOrd/ZoningOrdinance/MapServer/0",
+  "Loudoun County, Virginia. (2026b). *County boundary* [Data set]. Loudoun County GIS. Retrieved December 7, 2026, from https://logis.loudoun.gov/gis/rest/services/COL/pol_connect/MapServer/0",
+  "Loudoun County, Virginia. (2026c). *Parcels* [Data set]. Loudoun County GIS. Retrieved December 7, 2026, from https://logis.loudoun.gov/gis/rest/services/COL/pol_connect/MapServer/3",
+  "Loudoun County, Virginia. (n.d.-a). *Board of Supervisors & Planning Commission meeting documents & videos*. Retrieved December 6, 2026, from https://www.loudoun.gov/2203/Meeting-Documents-Videos",
+  "Loudoun County, Virginia. (n.d.-b). *Land applications & comments*. Retrieved December 6, 2026, from https://www.loudoun.gov/1078/Land-Applications-Comments",
+  "Loudoun County, Virginia. (n.d.-c). *LandMARC: Land management, applications, research, coordination*. Retrieved December 6, 2026, from https://www.loudoun.gov/landmarc",
+  "Loudoun County, Virginia. (n.d.-d). *Zoning ordinance*. Retrieved December 6, 2026, from https://www.loudoun.gov/zoningordinance",
+  "MapLibre contributors. (n.d.). *MapLibre GL JS* (Version 5.24.1) [Computer software]. Retrieved December 7, 2026, from https://github.com/maplibre/maplibre-gl-js",
+  "National League of Cities. (n.d.). *Data center local action tracker*. Retrieved December 6, 2026, from https://www.nlc.org/resource/data-center-local-action-tracker/",
+  "OpenFreeMap. (n.d.). *OpenFreeMap* [Map tiles]. Retrieved December 7, 2026, from https://openfreemap.org/",
+  "OpenStreetMap contributors. (n.d.). *OpenStreetMap* [Data set]. Available under the Open Database License. Retrieved December 6, 2026, from https://www.openstreetmap.org/copyright",
+  "OpenStreetMap Wiki contributors. (n.d.-a). *Overpass API*. OpenStreetMap Wiki. Retrieved December 6, 2026, from https://wiki.openstreetmap.org/wiki/Overpass_API",
+  "OpenStreetMap Wiki contributors. (n.d.-b). *Tag:telecom=data_center*. OpenStreetMap Wiki. Retrieved December 6, 2026, from https://wiki.openstreetmap.org/wiki/Tag:telecom%3Ddata_center",
+  "*Overpass API user's manual: Commons*. (n.d.). Retrieved December 6, 2026, from https://dev.overpass-api.de/overpass-doc/en/preface/commons.html",
+  "Overture Maps Foundation. (2026). *[Buildings and places themes, release 2026-11-18.0]* [Data set]. Retrieved December 6, 2026, from https://docs.overturemaps.org/getting-data/",
+  "Overture Maps Foundation. (n.d.-a). *Attribution and licensing*. Overture Documentation. Retrieved December 6, 2026, from https://docs.overturemaps.org/attribution/",
+  "Overture Maps Foundation. (n.d.-b). *Releases*. Overture Documentation. Retrieved December 6, 2026, from https://docs.overturemaps.org/release-calendar/",
+  "U.S. Census Bureau. (2020). *TIGER/Line shapefiles: Block groups, Virginia* [Data set]. Retrieved December 7, 2026, from https://www2.census.gov/geo/tiger/TIGER2020/BG/",
+  "U.S. Census Bureau. (2021). *2020 Census redistricting data (Public Law 94-171), Virginia* [Data set]. Retrieved December 7, 2026, from https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Virginia/",
+  "U.S. Environmental Protection Agency. (2026). *Data downloads: Enforcement and Compliance History Online (ECHO)* [Data set]. Retrieved December 6, 2026, from https://echo.epa.gov/tools/data-downloads",
+  "U.S. Environmental Protection Agency. (n.d.). *EPA standard open data license*. Retrieved December 6, 2026, from https://edg.epa.gov/EPA_Data_License.html"
  ]
 }

@@ -33,6 +33,18 @@
       }).join('') + '</tbody></table></div>';
   }
 
+  // APA reference list, generated from docs/09_references.md by the exporter (meta.references).
+  // Markdown *italics* become <em>; URLs become links.
+  function refsHtml(meta) {
+    var refs = (meta && meta.references) || [];
+    if (!refs.length) return '<p class="muted">Reference list not available in this build.</p>';
+    return '<ul class="refs">' + refs.map(function (r) {
+      var h = esc(r).replace(/\*([^*]+)\*/g, '<em>$1</em>')
+        .replace(/(https?:\/\/[^\s<]+[^\s<.,)])/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+      return '<li>' + h + '</li>';
+    }).join('') + '</ul>';
+  }
+
   WCL.renderMethods = function (main, db) {
     WCL.setTitle('About & methods');
     var nApps = (db.applications || []).length;
@@ -94,33 +106,8 @@
 
       WCL.ATTRIBUTION_HTML +
       '<h2>References</h2>' +
-      '<p>APA 7th edition, copied from <code>docs/09_references.md</code> in the project repository. Every record on this site also links to its own source document.</p>' +
-      '<ul class="refs">' +
-      '<li>Agafonkin, V., &amp; Leaflet contributors. (2023). <em>Leaflet</em> (Version 1.9.4) [Computer software]. <a href="https://leafletjs.com" target="_blank" rel="noopener noreferrer">https://leafletjs.com</a></li>' +
-      '<li>Bridges, L., Gould, G., Coelho Herrera, C., Scoresone, I., & Hauger, J. (2026). <em>The Data Center Policy Database</em> [Data set]. University of Virginia. <a href="https://doi.org/10.17613/PVSTG-4A775" target="_blank" rel="noopener noreferrer">https://doi.org/10.17613/PVSTG-4A775</a></li>' +
-      '<li>Data Center Watch. (n.d.-a). <em>$64 billion of data center projects have been blocked or delayed amid local opposition</em>. 10a Labs. Retrieved December 6, 2026, from <a href="https://www.datacenterwatch.org/report" target="_blank" rel="noopener noreferrer">https://www.datacenterwatch.org/report</a></li>' +
-      '<li>Data Center Watch. (n.d.-b). <em>Data Center Watch</em>. 10a Labs. Retrieved December 6, 2026, from <a href="https://www.datacenterwatch.org/" target="_blank" rel="noopener noreferrer">https://www.datacenterwatch.org/</a></li>' +
-      '<li>Energy Policy and Innovation Center. (2026). <em>Georgia data center ordinance hub</em>. Georgia Institute of Technology. Retrieved December 6, 2026, from <a href="https://epicenter.energy.gatech.edu/data-center/" target="_blank" rel="noopener noreferrer">https://epicenter.energy.gatech.edu/data-center/</a></li>' +
-      '<li>Federation of American Scientists. (2026). <em>Before breaking ground: A local government guide to better data center policy and community benefits</em>. <a href="https://fas.org/publication/before-breaking-ground/" target="_blank" rel="noopener noreferrer">https://fas.org/publication/before-breaking-ground/</a></li>' +
-      '<li>GDELT Project. (n.d.-a). <em>About</em>. Retrieved December 6, 2026, from <a href="https://www.gdeltproject.org/about.html" target="_blank" rel="noopener noreferrer">https://www.gdeltproject.org/about.html</a></li>' +
-      '<li>GDELT Project. (n.d.-b). <em>Data: Querying, analyzing and downloading</em> [Data set]. Retrieved December 6, 2026, from <a href="https://www.gdeltproject.org/data.html" target="_blank" rel="noopener noreferrer">https://www.gdeltproject.org/data.html</a></li>' +
-      '<li>Georgia Institute of Technology. (2026, March 30). <em>EPIcenter launches Georgia Data Center Ordinance Hub</em>. <a href="https://news.research.gatech.edu/2026/03/30/epicenter-launches-georgia-data-center-ordinance-hub" target="_blank" rel="noopener noreferrer">https://news.research.gatech.edu/2026/03/30/epicenter-launches-georgia-data-center-ordinance-hub</a></li>' +
-      '<li>Government Technology. (2026, August 19). <em>NLC tracker follows local data center policies, projects</em>. <a href="https://www.govtech.com/artificial-intelligence/nlc-tracker-follows-local-data-center-policies-projects" target="_blank" rel="noopener noreferrer">https://www.govtech.com/artificial-intelligence/nlc-tracker-follows-local-data-center-policies-projects</a></li>' +
-      '<li>Loudoun County, Virginia. (n.d.-a). <em>Board of Supervisors &amp; Planning Commission meeting documents &amp; videos</em>. Retrieved December 6, 2026, from <a href="https://www.loudoun.gov/2203/Meeting-Documents-Videos" target="_blank" rel="noopener noreferrer">https://www.loudoun.gov/2203/Meeting-Documents-Videos</a></li>' +
-      '<li>Loudoun County, Virginia. (n.d.-b). <em>Land applications &amp; comments</em>. Retrieved December 6, 2026, from <a href="https://www.loudoun.gov/1078/Land-Applications-Comments" target="_blank" rel="noopener noreferrer">https://www.loudoun.gov/1078/Land-Applications-Comments</a></li>' +
-      '<li>Loudoun County, Virginia. (n.d.-c). <em>LandMARC: Land management, applications, research, coordination</em>. Retrieved December 6, 2026, from <a href="https://www.loudoun.gov/landmarc" target="_blank" rel="noopener noreferrer">https://www.loudoun.gov/landmarc</a></li>' +
-      '<li>Loudoun County, Virginia. (n.d.-d). <em>Zoning ordinance</em>. Retrieved December 6, 2026, from <a href="https://www.loudoun.gov/zoningordinance" target="_blank" rel="noopener noreferrer">https://www.loudoun.gov/zoningordinance</a></li>' +
-      '<li>National League of Cities. (n.d.). <em>Data center local action tracker</em>. Retrieved December 6, 2026, from <a href="https://www.nlc.org/resource/data-center-local-action-tracker/" target="_blank" rel="noopener noreferrer">https://www.nlc.org/resource/data-center-local-action-tracker/</a></li>' +
-      '<li>OpenStreetMap contributors. (n.d.). <em>OpenStreetMap</em> [Data set]. Available under the Open Database License. Retrieved December 6, 2026, from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">https://www.openstreetmap.org/copyright</a></li>' +
-      '<li>OpenStreetMap Wiki contributors. (n.d.-a). <em>Overpass API</em>. OpenStreetMap Wiki. Retrieved December 6, 2026, from <a href="https://wiki.openstreetmap.org/wiki/Overpass_API" target="_blank" rel="noopener noreferrer">https://wiki.openstreetmap.org/wiki/Overpass_API</a></li>' +
-      '<li>OpenStreetMap Wiki contributors. (n.d.-b). <em>Tag:telecom=data_center</em>. OpenStreetMap Wiki. Retrieved December 6, 2026, from <a href="https://wiki.openstreetmap.org/wiki/Tag:telecom%3Ddata_center" target="_blank" rel="noopener noreferrer">https://wiki.openstreetmap.org/wiki/Tag:telecom%3Ddata_center</a></li>' +
-      '<li><em>Overpass API user’s manual: Commons</em>. (n.d.). Retrieved December 6, 2026, from <a href="https://dev.overpass-api.de/overpass-doc/en/preface/commons.html" target="_blank" rel="noopener noreferrer">https://dev.overpass-api.de/overpass-doc/en/preface/commons.html</a></li>' +
-      '<li>Overture Maps Foundation. (n.d.-a). <em>Attribution and licensing</em>. Overture Documentation. Retrieved December 6, 2026, from <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener noreferrer">https://docs.overturemaps.org/attribution/</a></li>' +
-      '<li>Overture Maps Foundation. (n.d.-b). <em>Releases</em>. Overture Documentation. Retrieved December 6, 2026, from <a href="https://docs.overturemaps.org/release-calendar/" target="_blank" rel="noopener noreferrer">https://docs.overturemaps.org/release-calendar/</a></li>' +
-      '<li>Overture Maps Foundation. (2026). <em>[Buildings and places themes, release 2026-11-18.0]</em> [Data set]. Retrieved December 6, 2026, from <a href="https://docs.overturemaps.org/getting-data/" target="_blank" rel="noopener noreferrer">https://docs.overturemaps.org/getting-data/</a></li>' +
-      '<li>U.S. Environmental Protection Agency. (n.d.). <em>EPA standard open data license</em>. Retrieved December 6, 2026, from <a href="https://edg.epa.gov/EPA_Data_License.html" target="_blank" rel="noopener noreferrer">https://edg.epa.gov/EPA_Data_License.html</a></li>' +
-      '<li>U.S. Environmental Protection Agency. (2026). <em>Data downloads: Enforcement and Compliance History Online (ECHO)</em> [Data set]. Retrieved December 6, 2026, from <a href="https://echo.epa.gov/tools/data-downloads" target="_blank" rel="noopener noreferrer">https://echo.epa.gov/tools/data-downloads</a></li>' +
-      '</ul>' +
+      '<p>APA 7th edition. Every record on this site also links to its own source document.</p>' +
+      refsHtml(meta) +
       sourcesFromMeta(meta) +
 
       '<h2>How to cite</h2>' +

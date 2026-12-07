@@ -40,6 +40,8 @@
     '<li>Site locations and the basemap include data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>, available under the Open Database License (ODbL).</li>' +
     '<li>Site candidates include data from the <a href="https://overturemaps.org" target="_blank" rel="noopener noreferrer">Overture Maps Foundation</a> (buildings and places themes); see Overture’s <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener noreferrer">attribution and licensing</a> page.</li>' +
     '<li>Facility records from the U.S. Environmental Protection Agency, <a href="https://echo.epa.gov/tools/data-downloads" target="_blank" rel="noopener noreferrer">Enforcement and Compliance History Online (ECHO)</a>.</li>' +
+    '<li>Basemap: <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> vector tiles in the OpenMapTiles schema, © OpenMapTiles, data © OpenStreetMap contributors.</li>' +
+    '<li>Map context layers: power lines, substations, waterways, water bodies and schools from OpenStreetMap (ODbL); zoning districts and the county boundary from Loudoun County GIS; 2020 block-group boundaries and population from the U.S. Census Bureau (TIGER/Line and P.L. 94-171).</li>' +
     '<li>Decisions, conditions, public comment counts and county rules come from Loudoun County, Virginia public records, linked individually from each item.</li>' +
     '</ul>';
 

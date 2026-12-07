@@ -12,7 +12,8 @@
       var n = a.decision_ids.length;
       var span = a.first_date === a.last_date ? WCL.monthYear(a.first_date) :
         WCL.monthYear(a.first_date) + ' to ' + WCL.monthYear(a.last_date);
-      var where = a.located ? '<span class="tag">On map</span>' : '<span class="tag tag-muted">Location not found</span>';
+      var where = a.located && a.site_id ? '<a class="tag tag-link" href="' + WCL.hashFor('map', { site: a.site_id }) + '" aria-label="Show ' + WCL.esc(a.application_name || a.application_key) + ' on the map">Show on map</a>' :
+        '<span class="tag tag-muted">Location not found</span>';
       return '<li><a class="case-name" href="#/case/' + encodeURIComponent(a.application_key) + '">' + WCL.show(a.application_name || a.application_key) + '</a>' +
         '<p class="case-status">' + esc(WCL.caseStatus(a)) + '</p>' +
         '<p class="case-meta">' + esc(WCL.plural(n, 'decision')) + ' · ' + esc(span) + ' · ' + where +
@@ -66,7 +67,7 @@
       stat(nCases, nCases === 1 ? 'case followed' : 'cases followed', '#/cases') +
       stat(nDec, nDec === 1 ? 'decision' : 'decisions', '#/decisions') +
       stat(nRules, nRules === 1 ? 'county rule' : 'county rules', '#/rules') +
-      stat(nSites, 'candidate sites on the map', WCL.hashFor('map', { others: '1' })) +
+      stat(nSites, 'candidate sites on the map', WCL.hashFor('map', { show: '' })) +
       '</ul>' +
 
       '<div class="overview-grid">' +
