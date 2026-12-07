@@ -1,0 +1,49 @@
+{
+ "generated_at": "2026-12-07T03:01:16Z",
+ "counts": {
+  "sites": 229,
+  "decisions": 20,
+  "decision_site": 14,
+  "commitments": 22,
+  "public_voice": 22,
+  "policies": 8
+ },
+ "verification_status": {
+  "auto_checked": 227,
+  "unverified": 88
+ },
+ "sources": [
+  {
+   "source_id": "epa_echo",
+   "n_files": 1
+  },
+  {
+   "source_id": "loudoun_bos",
+   "n_files": 14
+  },
+  {
+   "source_id": "loudoun_parcels",
+   "n_files": 7
+  },
+  {
+   "source_id": "loudoun_pc",
+   "n_files": 6
+  },
+  {
+   "source_id": "loudoun_policy_docs",
+   "n_files": 13
+  },
+  {
+   "source_id": "osm",
+   "n_files": 8
+  },
+  {
+   "source_id": "overture_buildings",
+   "n_files": 1
+  },
+  {
+   "source_id": "overture_places",
+   "n_files": 1
+  }
+ ]
+}
